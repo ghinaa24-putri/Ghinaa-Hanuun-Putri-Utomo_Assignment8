@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATM Optimal – Analisis Lokasi ATM Jakarta Selatan</title>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="nav-brand">ATM<span>Optimal</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="map.html">Map</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-tag">
+        🏦 WebGIS · Analisis ATM · Jakarta Selatan · 2026
+      </div>
+      <h1>Lokasi <em>Optimal</em><br />ATM Jakarta Selatan</h1>
+      <p class="hero-sub">
+        Platform WebGIS berbasis analisis multi-kriteria untuk menentukan lokasi
+        optimal penempatan ATM baru di Kota Administrasi Jakarta Selatan secara
+        spasial dan interaktif.
+      </p>
+      <div class="hero-buttons">
+        <a href="map.html" class="btn-primary">Lihat Peta →</a>
+        <a href="about.html" class="btn-secondary">Tentang Proyek</a>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-num">1,496</span>
+        <span class="stat-label">Grid Analisis (500m)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">266</span>
+        <span class="stat-label">ATM Eksisting</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">514</span>
+        <span class="stat-label">Grid Sangat Sesuai</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2,488</span>
+        <span class="stat-label">Data Titik Nasabah</span>
+      </div>
+    </div>
+
+    <main>
+      <section class="section">
+        <h2 class="section-title">Tentang Proyek</h2>
+        <p class="content-text">
+          <strong>ATM Optimal Jakarta Selatan</strong> adalah proyek WebGIS yang
+          menggunakan analisis <em>multi-kriteria spasial</em> dan algoritma
+          KMeans clustering untuk menentukan lokasi optimal penempatan ATM baru
+          di wilayah Jakarta Selatan.
+        </p>
+        <p class="content-text">
+          Analisis menggunakan data KBLI 2020 Kode 64121 (Perbankan) dengan
+          mempertimbangkan
+          <strong>7 variabel bobot</strong>: kepadatan nasabah, jarak ATM
+          eksisting, panjang jalan, SES atas, fasilitas umum, harga tanah, dan
+          harga properti.
+        </p>
+        <hr class="divider" />
+        <div class="about-grid">
+          <div class="info-card">
+            <h3>Metode Analisis</h3>
+            <p>
+              Multi-criteria scoring + KMeans clustering (3 klaster kesesuaian)
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>Teknologi</h3>
+            <p>Python, GeoPandas, Folium, scikit-learn, NumPy, Pandas</p>
+          </div>
+          <div class="info-card">
+            <h3>Wilayah Studi</h3>
+            <p>Kota Administrasi Jakarta Selatan, DKI Jakarta</p>
+          </div>
+          <div class="info-card">
+            <h3>Sumber Data</h3>
+            <p>
+              Data sintetis berbasis distribusi spasial hotspot nasabah & POI
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Bobot Variabel Analisis</h2>
+        <p class="content-text">
+          Tujuh variabel digunakan dalam scoring multi-kriteria:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Variabel</th>
+                <th>Bobot</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Kepadatan Nasabah</td>
+                <td><span class="badge badge-green">30%</span></td>
+                <td>Jumlah titik nasabah per grid</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Jarak ATM Eksisting</td>
+                <td><span class="badge badge-blue">25%</span></td>
+                <td>Jarak ke ATM terdekat (cKDTree)</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Panjang Jalan</td>
+                <td><span class="badge badge-yellow">10%</span></td>
+                <td>Total panjang jalan per grid</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>SES Atas</td>
+                <td><span class="badge badge-yellow">10%</span></td>
+                <td>Proporsi segmen ekonomi atas</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Fasilitas Umum</td>
+                <td><span class="badge badge-yellow">10%</span></td>
+                <td>Jumlah POI (sekolah, RS, pasar, mall)</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Harga Tanah</td>
+                <td><span class="badge badge-red">8%</span></td>
+                <td>Nilai tanah per m²</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Harga Properti</td>
+                <td><span class="badge badge-red">7%</span></td>
+                <td>Nilai properti per m²</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Hasil Klasterisasi</h2>
+        <p class="content-text">
+          KMeans clustering menghasilkan 3 klaster kesesuaian lokasi ATM:
+        </p>
+        <div class="about-grid">
+          <div class="info-card">
+            <h3 style="color: #4ade80">Sangat Sesuai</h3>
+            <p>514 grid (34.4%) · Rata-rata skor: 0.3278</p>
+          </div>
+          <div class="info-card">
+            <h3 style="color: #fbbf24">Cukup Sesuai</h3>
+            <p>593 grid (39.6%) · Rata-rata skor: 0.2668</p>
+          </div>
+          <div class="info-card">
+            <h3 style="color: #f87171">Kurang Sesuai</h3>
+            <p>389 grid (26.0%) · Rata-rata skor: 0.2359</p>
+          </div>
+        </div>
+        <hr class="divider" />
+        <p class="content-text">
+          <strong>Rekomendasi Prioritas:</strong> Grid terbaik adalah
+          <em>GRID-0826</em>
+          (skor 0.6444) di area CBD Setiabudi–Kuningan, koordinat -6.223263°LS,
+          106.833068°BT.
+        </p>
+        <ul class="styled-ul">
+          <li>
+            Prioritaskan penempatan ATM baru di area CBD Setiabudi–Kuningan
+            (Rank 1)
+          </li>
+          <li>
+            Relokasi ATM under-utilized (65 unit, 24.4%) ke grid sangat sesuai
+            tanpa ATM
+          </li>
+          <li>
+            Tambah unit ATM di lokasi overload seperti ATM BCA Jl. HR Rasuna
+            Said
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        v1.0.0 &copy; Copyright 2026 &nbsp;·&nbsp;
+        <strong>ATM Optimal</strong> &nbsp;·&nbsp; MAPID Academy WebGIS
+        Development Bootcamp
+      </p>
+    </footer>
+  </body>
+</html>

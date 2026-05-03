@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peta – ATM Optimal Jakarta Selatan</title>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="nav-brand">ATM<span>Optimal</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="map.html" class="active">Map</a>
+      </div>
+    </nav>
+
+    <div class="page-header">
+      <div class="tag">🏦 Peta Interaktif ATM</div>
+      <h1>Peta Kesesuaian Lokasi ATM</h1>
+      <p>
+        Visualisasi spasial grid analisis dan ATM eksisting di Jakarta Selatan
+      </p>
+    </div>
+
+    <div class="map-layout">
+      <aside class="sidebar">
+        <p class="sidebar-title">Pencarian</p>
+        <input
+          type="search"
+          class="search-box"
+          placeholder="Cari lokasi ATM..."
+        />
+
+        <div class="filter-group">
+          <span class="filter-label">Status ATM</span>
+          <ul class="filter-list">
+            <li>
+              <label
+                ><input type="checkbox" checked /><span
+                  class="dot"
+                  style="background: #4ade80"
+                ></span
+                >Ideal (139)</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" checked /><span
+                  class="dot"
+                  style="background: #fbbf24"
+                ></span
+                >Under-utilized (65)</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" checked /><span
+                  class="dot"
+                  style="background: #f87171"
+                ></span
+                >Overload (62)</label
+              >
+            </li>
+          </ul>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="filter-group">
+          <span class="filter-label">Kesesuaian Grid</span>
+          <ul class="filter-list">
+            <li>
+              <label
+                ><input type="checkbox" checked /><span
+                  class="dot"
+                  style="background: #4ade80"
+                ></span
+                >Sangat Sesuai</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" checked /><span
+                  class="dot"
+                  style="background: #fbbf24"
+                ></span
+                >Cukup Sesuai</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" /><span
+                  class="dot"
+                  style="background: #f87171"
+                ></span
+                >Kurang Sesuai</label
+              >
+            </li>
+          </ul>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="filter-group">
+          <span class="filter-label">Top Lokasi Optimal</span>
+          <ol class="loc-list">
+            <li><span class="loc-num">1</span>GRID-0826 · Setiabudi</li>
+            <li><span class="loc-num">2</span>GRID-0741 · Kuningan</li>
+            <li><span class="loc-num">3</span>GRID-0912 · Kebayoran</li>
+            <li><span class="loc-num">4</span>GRID-0654 · Mampang</li>
+            <li><span class="loc-num">5</span>GRID-1023 · Pancoran</li>
+          </ol>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="filter-group">
+          <span class="filter-label">Legenda</span>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #4ade80"></div>
+            Sangat Sesuai
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #fbbf24"></div>
+            Cukup Sesuai
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #f87171"></div>
+            Kurang Sesuai
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #60a5fa"></div>
+            ATM Eksisting
+          </div>
+        </div>
+      </aside>
+
+      <div class="map-container">
+        <iframe
+          class="map-frame"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=106.75%2C-6.32%2C106.90%2C-6.18&layer=mapnik&marker=-6.2232%2C106.8331"
+          title="Peta Kesesuaian Lokasi ATM Jakarta Selatan"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Total ATM Eksisting</h4>
+          <div class="val">266</div>
+        </div>
+        <div class="info-card">
+          <h4>Status Ideal</h4>
+          <div class="val">139</div>
+        </div>
+        <div class="info-card">
+          <h4>Under-utilized</h4>
+          <div class="val">65</div>
+        </div>
+        <div class="info-card">
+          <h4>Overload</h4>
+          <div class="val">62</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Grid ID</th>
+              <th>Skor</th>
+              <th>Koordinat</th>
+              <th>Area</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>GRID-0826</td>
+              <td>0.6444</td>
+              <td>-6.2233, 106.8331</td>
+              <td>Setiabudi–Kuningan</td>
+              <td><span class="badge badge-green">Sangat Sesuai</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>GRID-0741</td>
+              <td>0.5912</td>
+              <td>-6.2198, 106.8287</td>
+              <td>Kuningan</td>
+              <td><span class="badge badge-green">Sangat Sesuai</span></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>GRID-0912</td>
+              <td>0.5678</td>
+              <td>-6.2441, 106.8102</td>
+              <td>Kebayoran Baru</td>
+              <td><span class="badge badge-green">Sangat Sesuai</span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>GRID-0654</td>
+              <td>0.5341</td>
+              <td>-6.2312, 106.8445</td>
+              <td>Mampang Prapatan</td>
+              <td><span class="badge badge-green">Sangat Sesuai</span></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>GRID-1023</td>
+              <td>0.5102</td>
+              <td>-6.2567, 106.8523</td>
+              <td>Pancoran</td>
+              <td><span class="badge badge-yellow">Cukup Sesuai</span></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>GRID-0589</td>
+              <td>0.4876</td>
+              <td>-6.2089, 106.8198</td>
+              <td>Tebet</td>
+              <td><span class="badge badge-yellow">Cukup Sesuai</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        v1.0.0 &copy; Copyright 2026 &nbsp;·&nbsp;
+        <strong>ATM Optimal</strong> &nbsp;·&nbsp; MAPID Academy WebGIS
+        Development Bootcamp
+      </p>
+    </footer>
+  </body>
+</html>
